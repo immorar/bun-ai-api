@@ -1,6 +1,7 @@
 const server = Bun.serve({
   port: process.env.PORT || 3000,
-  hostname: "localhost",
+  // Listen on every interface so a reverse proxy in another container can reach the app.
+  hostname: process.env.HOST ?? "0.0.0.0",
   async fetch(request) {
     return new Response("API de Bun está funcionando!");
   },
